@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Trạm Bảo Hiểm — Rõ Mục Tiêu</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F3EF;
+    --text: #171717;
+    --text-light: #4A4A48;
+    --text-muted: #8A8A86;
+    --accent: #1B6B2D;
+    --accent-hover: #15571F;
+    --accent-soft: rgba(27, 107, 45, 0.06);
+    --white: #FFFFFF;
+    --border: rgba(0,0,0,0.08);
+    --font: 'Lora', Georgia, serif;
+    --font-display: 'Baloo 2', 'Lora', sans-serif;
+    --card-bg: #E9F1EB;
+    --card-border: #171717;
+    --pill-bg: #DEDDD8;
+    --pill-bg-hover: #D2D1CB;
+    --pill-bg-selected: #171717;
+    --pill-text: #171717;
+    --btn-bg: #171717;
+    --btn-hover: #333333;
+    --red: #FF5757;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: #C7E2CC;
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url('bk1.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+  }
+
+  .app {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 22px 36px;
+  }
+
+  .topbar { display: flex; align-items: center; gap: 14px; padding: 0 6px 16px; }
+
+  .btn-back-icon {
+    width: 32px; height: 32px; flex-shrink: 0; border: none; background: transparent; color: var(--white);
+    font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    border-radius: 8px; transition: all 0.2s ease; visibility: hidden;
+  }
+  .btn-back-icon.show { visibility: visible; }
+  .btn-back-icon:hover { background: rgba(23,23,23,0.08); color: var(--text); }
+
+  .progress-bar { flex: 1; height: 4px; background: rgba(23, 23, 23, 0.15); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: #A9E876; border-radius: 4px; transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1); width: 4%; }
+
+  .page-footer { text-align: center; margin-top: 28px; }
+  .page-footer p { font-size: 14px; color: var(--white); font-weight: 500; line-height: 1.6; }
+  .page-footer-phone { font-size: 17px !important; font-weight: 700 !important; color: #A9E876 !important; margin-top: 2px; letter-spacing: 0.3px; }
+
+  .quiz-card {
+    position: relative; background: var(--card-bg); border-radius: 32px;
+    box-shadow: 0 18px 40px -18px rgba(10, 20, 10, 0.35); border: 2px solid var(--card-border); margin-top: 18px;
+  }
+
+  .screen-wrap { display: flex; flex-direction: column; justify-content: center; padding: 56px 36px 48px; }
+  .screen { display: none; animation: fadeUp 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+  .screen.active { display: block; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== INTRO (screen 1) ===== */
+  .intro-hero {
+    font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; color: var(--red);
+    line-height: 1.05; letter-spacing: 0.2px; margin-bottom: 22px;
+  }
+  .intro-subhead { font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.5; margin-bottom: 12px; }
+  .intro-subhead2 { font-size: 15px; color: var(--text-light); line-height: 1.6; margin-bottom: 26px; }
+  .highlight-red { color: var(--red); font-weight: 800; }
+  .intro-explainer { font-size: 14px; color: var(--text-light); font-weight: 500; background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; margin-top: 18px; line-height: 1.6; }
+
+  /* ===== SECTION HERO LABEL (sec1a, sec1b, sec2, sec3) ===== */
+  .label-hero { font-size: 14.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text); margin-bottom: 18px; }
+  .label-hero.red { color: var(--red); }
+
+  /* ===== GRAY ONE-LINE LABEL (q1-q4, q5, q9-q12b) ===== */
+  .label-gray-line { font-size: 12.5px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 18px; }
+
+  /* ===== BOLD DARK ONE-LINE LABEL (q6-q8) ===== */
+  .label-bold-dark-line { font-size: 13px; font-weight: 800; letter-spacing: 0.1px; text-transform: uppercase; color: var(--text); margin-bottom: 18px; }
+
+  .intro-body p { font-size: 15px; color: var(--text-light); margin-bottom: 14px; }
+
+  .question-text { font-size: 1.4rem; font-weight: 700; line-height: 1.45; letter-spacing: 0; margin-bottom: 10px; }
+  .question-hint { font-size: 14.5px; color: var(--text-muted); margin-bottom: 30px; line-height: 1.6; }
+
+  .options { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
+
+  .option {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    width: 100%; padding: 19px 22px; background: var(--pill-bg); border: none; border-radius: 14px;
+    font-family: var(--font); font-size: 16px; font-weight: 500; color: var(--pill-text);
+    text-align: left; cursor: pointer; transition: all 0.2s ease; line-height: 1.5;
+  }
+  .option:hover { background: var(--pill-bg-hover); }
+  .option.selected { background: var(--pill-bg-selected); color: var(--white); font-weight: 600; }
+
+  .option .opt-check { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(23, 23, 23, 0.25); flex-shrink: 0; position: relative; }
+  .option.selected .opt-check { border-color: var(--white); background: transparent; }
+  .option.selected .opt-check::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: var(--white); }
+  .option .opt-check.square { border-radius: 6px; }
+
+  .input-group { margin-top: 24px; }
+  .input-currency { position: relative; }
+
+  .form-input {
+    width: 100%; padding: 18px 60px 18px 18px; background: var(--white); border: 1.5px solid rgba(23,23,23,0.3);
+    border-radius: 12px; font-family: var(--font); font-size: 20px; font-weight: 600; color: var(--text);
+    outline: none; transition: border-color 0.2s ease;
+  }
+  .form-input.small { font-size: 18px; }
+  .form-input:focus { border-color: var(--accent); }
+  .form-input::placeholder { color: var(--text-muted); font-weight: 500; }
+  .form-input.text-input { padding: 18px; font-size: 16px; font-weight: 500; }
+
+  .input-suffix { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 600; color: var(--text-muted); }
+  .input-plain { max-width: 220px; }
+
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 7px; }
+
+  .btn-continue, .btn-cta-primary, .btn-cta-outline, .btn-secondary {
+    width: 100%; margin-top: 28px; padding: 18px 14px; border-radius: 999px;
+    font-family: var(--font); font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .btn-continue, .btn-cta-primary { background: var(--btn-bg); border: none; color: var(--white); }
+  .btn-continue:hover:not(:disabled), .btn-cta-primary:hover { background: var(--btn-hover); }
+  .btn-continue:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .btn-cta-outline { background: transparent; border: 1.5px solid var(--text); color: var(--text); margin-top: 12px; }
+  .btn-cta-outline:hover { background: rgba(23,23,23,0.06); }
+
+  .btn-secondary { margin-top: 12px; padding: 15px 14px; background: transparent; border: 1.5px solid rgba(23,23,23,0.25); color: var(--text-light); }
+  .btn-secondary:hover { border-color: var(--text); color: var(--text); }
+
+  .result-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 16px; }
+  .result-eyebrow { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .result-eyebrow-dark { font-size: 12px; font-weight: 800; color: var(--text); letter-spacing: -0.1px; text-transform: uppercase; margin-bottom: 10px; white-space: normal; }
+  .result-title-red { font-size: 1.05rem; font-weight: 800; color: var(--red); letter-spacing: 0.1px; text-transform: uppercase; margin-bottom: 10px; }
+  .result-caption { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+
+  .breakdown-list { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .breakdown-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .breakdown-item:first-child { padding-top: 0; border-top: none; }
+  .breakdown-label { font-size: 14px; color: var(--text); font-weight: 500; }
+  .breakdown-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .breakdown-value { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; }
+
+  .disclaimer { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; margin-top: 16px; padding: 14px 16px; background: var(--bg); border-radius: 10px; }
+
+  .cta-stack { display: flex; flex-direction: column; margin-top: 24px; }
+
+  /* ===== DOCUMENT-STYLE FINAL REPORT ===== */
+  .doc-sheet { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 26px 20px; margin-bottom: 16px; }
+  .doc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 20px; }
+  .doc-head-title { font-family: var(--font-display); font-size: 1.55rem; font-weight: 800; color: var(--text); line-height: 1.15; }
+  .doc-head-contact { text-align: right; font-size: 11px; color: var(--text-muted); line-height: 1.6; white-space: nowrap; }
+  .doc-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-light); padding: 14px 0; border-top: 1.5px solid var(--text); border-bottom: 1.5px solid var(--text); margin-bottom: 6px; }
+  .doc-meta strong { color: var(--text); }
+  .doc-meta-right { text-align: right; }
+  .doc-section-title { font-size: 11.5px; font-weight: 800; color: var(--text); text-transform: uppercase; letter-spacing: 0.3px; margin: 18px 0 6px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .doc-section-title.first { border-top: none; padding-top: 0; margin-top: 12px; }
+  .doc-note { font-size: 12px; color: var(--text-muted); margin-top: 18px; line-height: 1.6; padding: 12px 14px; background: var(--bg); border-radius: 8px; }
+  .doc-signature { text-align: center; margin-top: 20px; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+
+  @media (max-width: 480px) {
+    .screen-wrap { padding: 44px 26px 36px; }
+    .question-text { font-size: 1.3rem; }
+    .intro-hero { font-size: 2.2rem; }
+  }
+  @media (max-width: 360px) {
+    .app { padding: 24px 14px 28px; }
+    .screen-wrap { padding: 36px 18px 28px; }
+    .question-text { font-size: 1.15rem; }
+    .intro-hero { font-size: 1.9rem; }
+    .option { padding: 16px 18px; font-size: 15px; }
+    .btn-continue, .btn-cta-primary, .btn-cta-outline, .btn-secondary { font-size: 13px; padding: 14px 10px; }
+    .result-eyebrow-dark { font-size: 10.5px; letter-spacing: -0.3px; }
+  }
+  @media (max-height: 700px) {
+    .app { padding-top: 18px; padding-bottom: 18px; }
+    .screen-wrap { padding-top: 36px; }
+  }
+  @media (min-width: 700px) { .app { max-width: 460px; } }
+
+  @media print {
+    body::before { display: none !important; }
+    body { background: #fff; }
+    .topbar, .page-footer, .no-print { display: none !important; }
+    .app { max-width: 100%; padding: 0; }
+    .quiz-card { border: none; box-shadow: none; border-radius: 0; margin-top: 0; }
+    .screen-wrap { padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="topbar">
+    <button class="btn-back-icon" id="backBtn" onclick="goBack()">←</button>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="quiz-card">
+
+  <div class="screen-wrap">
+
+    <!-- MÀN HÌNH 1: INTRO -->
+    <div class="screen active" data-screen="intro">
+      <div class="intro-hero">RÕ MỤC TIÊU</div>
+      <div class="intro-subhead">Bước đầu tiên trước khi thiết kế giải pháp tài chính cho gia đình.</div>
+      <div class="intro-subhead2">...đảm bảo rằng khi đã tham gia bảo hiểm nhân thọ, bạn và gia đình có thể <span class="highlight-red">An Tâm Vui Sống</span>.</div>
+      <button class="btn-continue" onclick="goNext()">Bắt đầu tại đây</button>
+      <div class="intro-explainer">Khoảng 10-15 phút, đi qua 3 phần: Nhu cầu bảo vệ → Mục tiêu tài chính dài hạn → Dự phòng đã có. Kết thúc, bạn sẽ có một File Mục Tiêu Tham Gia Bảo Hiểm Ban Đầu, được cá nhân hoá, để tư vấn viên lưu lại.</div>
+    </div>
+
+    <!-- MÀN HÌNH 2: SEC 1.1 INTRO Ý NGHĨA -->
+    <div class="screen" data-screen="sec1a">
+      <div class="label-hero">MỤC TIÊU BẢO VỆ</div>
+      <div class="question-text">Thay thế thu nhập của người được bảo hiểm</div>
+      <div class="intro-body">
+        <p>Khi xảy ra rủi ro về sinh mệnh hoặc TTTBVV, toàn bộ thu nhập của người được bảo hiểm sẽ không còn.</p>
+        <p>Bảo hiểm sẽ chi trả số tiền thay thế cho nguồn thu nhập đã mất đó, giúp bảo vệ tài sản, tinh thần và duy trì chất lượng sống của gia đình, mà không tạo ra thêm bất kỳ gánh nặng hay áp lực nào.</p>
+      </div>
+      <div class="intro-explainer">Số tiền thay thế này dùng cho 3 việc: xoá các khoản nợ, chi tiêu của những người phụ thuộc quan trọng (con cái, vợ chồng, cha mẹ, anh chị em...), và chi tiêu cho chính người được bảo hiểm khi mất khả năng lao động.</div>
+      <button class="btn-continue" onclick="goNext()">Bắt đầu</button>
+    </div>
+
+    <!-- MÀN HÌNH 3: Q1 DEBT YES/NO -->
+    <div class="screen" data-screen="q1">
+      <div class="label-gray-line">BẢO VỆ THU NHẬP</div>
+      <div class="question-text">Người được bảo hiểm có khoản nợ nào muốn được trả dứt điểm, để người thân không phải gánh thay không?</div>
+      <div class="options">
+        <button class="option" onclick="answerYesNo('hasDebt', false, this)"><span>Không có khoản nợ nào</span><span class="opt-check"></span></button>
+        <button class="option" onclick="answerYesNo('hasDebt', true, this)"><span>Có, muốn bảo hiểm chi trả thay</span><span class="opt-check"></span></button>
+      </div>
+    </div>
+
+    <!-- MÀN HÌNH 4: Q1b DEBT AMOUNT -->
+    <div class="screen" data-screen="q1b">
+      <div class="label-gray-line">BẢO VỆ THU NHẬP</div>
+      <div class="question-text">Số tiền cụ thể để trả dứt điểm khoản nợ đó là bao nhiêu?</div>
+      <div class="input-group">
+        <div class="input-currency">
+          <input type="text" inputmode="numeric" class="form-input" id="debtAmountInput" placeholder="0" oninput="formatCurrencyInput(this)">
+          <span class="input-suffix">vnđ</span>
+        </div>
+      </div>
+      <button class="btn-continue" id="q1bNext" disabled onclick="submitAmount('debtAmount', 'debtAmountInput')">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 5: Q2 DEPENDENT MONTHLY -->
+    <div class="screen" data-screen="q2">
+      <div class="label-gray-line">BẢO VỆ THU NHẬP</div>
+      <div class="question-text">Mỗi tháng, người được bảo hiểm dành bao nhiêu tiền để nuôi con hoặc chăm sóc người phụ thuộc quan trọng?</div>
+      <div class="input-group">
+        <div class="input-currency">
+          <input type="text" inputmode="numeric" class="form-input" id="dependentInput" placeholder="0" oninput="formatCurrencyInput(this)">
+          <span class="input-suffix">vnđ/th</span>
+        </div>
+      </div>
+      <button class="btn-continue" id="q2Next" disabled onclick="submitAmount('dependentMonthly', 'dependentInput')">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 6: Q3 DURATION -->
+    <div class="screen" data-screen="q3">
+      <div class="label-gray-line">BẢO VỆ THU NHẬP</div>
+      <div class="question-text">Nếu rủi ro xảy ra, bạn muốn công ty bảo hiểm chi trả số tiền chu cấp chăm sóc cho người thân đó trong bao lâu?</div>
+      <div class="options">
+        <button class="option" onclick="answerYears(5, this)"><span>5 năm</span><span class="opt-check"></span></button>
+        <button class="option" onclick="answerYears(10, this)"><span>10 năm</span><span class="opt-check"></span></button>
+        <button class="option" onclick="answerYears(15, this)"><span>15 năm hoặc hơn</span><span class="opt-check"></span></button>
+      </div>
+    </div>
+
+    <!-- MÀN HÌNH 7: Q4 SELF MONTHLY -->
+    <div class="screen" data-screen="q4">
+      <div class="label-gray-line">BẢO VỆ THU NHẬP</div>
+      <div class="question-text">Nếu không còn thu nhập, người được bảo hiểm cần bao nhiêu tiền mỗi tháng để chi tiêu cho chính mình?</div>
+      <div class="input-group">
+        <div class="input-currency">
+          <input type="text" inputmode="numeric" class="form-input" id="selfInput" placeholder="0" oninput="formatCurrencyInput(this)">
+          <span class="input-suffix">vnđ/th</span>
+        </div>
+      </div>
+      <button class="btn-continue" id="q4Next" disabled onclick="submitAmount('selfMonthly', 'selfInput')">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 8: SEC 1.2 INTRO Ý NGHĨA -->
+    <div class="screen" data-screen="sec1b">
+      <div class="label-hero">MỤC TIÊU BẢO VỆ</div>
+      <div class="question-text">SỨC KHOẺ & CHẤT LƯỢNG Y TẾ</div>
+      <div class="intro-body">
+        <p>Ngoài phần thu nhập, hoạch định tài chính đầy đủ còn cần nhìn tới sức khoẻ — vì bệnh tật hay tai nạn không hẹn trước, và chi phí y tế hiện nay không hề nhỏ.</p>
+        <p>Phần này giúp xác định quỹ sức khoẻ nào cần ưu tiên cho người được bảo hiểm và/hoặc người phụ thuộc, để không phải xoay xở, vay mượn khi biến cố xảy ra.</p>
+      </div>
+      <button class="btn-continue" onclick="goNext()">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 9: Q5 HEALTH PRIORITIES -->
+    <div class="screen" data-screen="q5">
+      <div class="label-gray-line">Chăm sóc sức khoẻ và chất lượng y tế nâng cao</div>
+      <div class="question-text">Quỹ bảo vệ sức khoẻ nào cần ưu tiên? (chọn một hoặc nhiều)</div>
+      <div class="question-hint">Áp dụng cho người được bảo hiểm và/hoặc người phụ thuộc.</div>
+      <div class="options">
+        <button class="option" onclick="toggleMulti('healthPriorities', 'critical', this)"><span>Quỹ bệnh hiểm nghèo (ung thư, đột quỵ...)</span><span class="opt-check square"></span></button>
+        <button class="option" onclick="toggleMulti('healthPriorities', 'accident', this)"><span>Quỹ tai nạn (gãy xương, bỏng...)</span><span class="opt-check square"></span></button>
+        <button class="option" onclick="toggleMulti('healthPriorities', 'hospital', this)"><span>Quỹ nằm viện + điều trị bệnh</span><span class="opt-check square"></span></button>
+        <button class="option" onclick="toggleMulti('healthPriorities', 'other', this)"><span>Quỹ y tế khác (thai sản, khám ngoại trú, nha khoa...)</span><span class="opt-check square"></span></button>
+      </div>
+      <button class="btn-continue" onclick="calculateGoalAmounts(); goNext();">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 10: RESULT 1 -->
+    <div class="screen" data-screen="result1">
+      <div class="result-card">
+        <div class="result-eyebrow-dark">MỤC TIÊU BẢO VỆ THU NHẬP</div>
+        <div class="breakdown-list">
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Xoá khoản nợ</div></div>
+            <div class="breakdown-value" id="bkDebt">0 vnđ</div>
+          </div>
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Quỹ chu cấp người thân</div><div class="breakdown-sub" id="bkDependentSub"></div></div>
+            <div class="breakdown-value" id="bkDependent">0 vnđ</div>
+          </div>
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Quỹ tự chăm sóc bản thân</div><div class="breakdown-sub" id="bkSelfSub"></div></div>
+            <div class="breakdown-value" id="bkSelf">0 vnđ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-eyebrow-dark">MỤC TIÊU CHĂM SÓC SỨC KHOẺ VÀ CHẤT LƯỢNG Y TẾ</div>
+        <p class="result-caption" id="healthPrioritiesList">Chưa chọn mục nào</p>
+      </div>
+
+      <button class="btn-continue" onclick="goNext()">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 11: SEC 2 INTRO Ý NGHĨA -->
+    <div class="screen" data-screen="sec2">
+      <div class="label-hero">KẾ HOẠCH TÀI CHÍNH DÀI HẠN (&gt;10 NĂM)</div>
+      <div class="question-text">Bắt đầu hiện thực hoá những dự định tương lai ngay từ hôm nay</div>
+      <div class="intro-body">
+        <p>Hầu hết mọi người có rất nhiều ước mơ, dự tính. Nhưng chỉ số ít lập kế hoạch và hành động ngay. Việc xác định rõ các mong muốn, hoạch định + tích luỹ ngay từ hôm nay sẽ giúp bạn hiện thực hoá tương lai tươi đẹp cho bản thân và gia đình mình.</p>
+      </div>
+      <button class="btn-continue" onclick="goNext()">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 12: Q6 EDUCATION FUND -->
+    <div class="screen" data-screen="q6">
+      <div class="label-bold-dark-line">CHẮP CÁNH TƯƠNG LAI</div>
+      <div class="question-text">Vào năm con 18 tuổi hoặc 20, đây là số tiền bạn chuẩn bị sẵn để giúp con lựa chọn điều kiện HỌC TẬP, theo đuổi ước mơ của con hoặc bắt đầu một sự nghiệp?</div>
+      <div class="question-hint">Không có nhu cầu này thì để 0 và tiếp tục.</div>
+      <div class="input-group">
+        <div class="input-currency">
+          <input type="text" inputmode="numeric" class="form-input" id="eduInput" placeholder="0" oninput="formatCurrencyInput(this, true)">
+          <span class="input-suffix">vnđ</span>
+        </div>
+      </div>
+      <button class="btn-continue" onclick="submitOptionalAmount('eduFund', 'eduInput')">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 13: Q7 RETIREMENT FUND -->
+    <div class="screen" data-screen="q7">
+      <div class="label-bold-dark-line">HƯU TRÍ AN NHÀN</div>
+      <div class="question-text">Số tiền bạn muốn chuẩn bị sẵn sau 10 đến 20 năm tới, khi sức khoẻ, năng lượng, và khả năng lao động suy giảm, đủ để bạn có thể An tâm vui sống mà không phụ thuộc vào ai?</div>
+      <div class="question-hint">Không có nhu cầu này thì để 0 và tiếp tục.</div>
+      <div class="input-group">
+        <div class="input-currency">
+          <input type="text" inputmode="numeric" class="form-input" id="retireInput" placeholder="0" oninput="formatCurrencyInput(this, true)">
+          <span class="input-suffix">vnđ</span>
+        </div>
+      </div>
+      <button class="btn-continue" onclick="submitOptionalAmount('retireFund', 'retireInput')">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 14: Q8 OTHER GOALS -->
+    <div class="screen" data-screen="q8">
+      <div class="label-bold-dark-line">KẾ HOẠCH KHÁC</div>
+      <div class="question-text">Bạn còn mục tiêu tài chính nào khác không? (mua nhà, mua xe, khởi nghiệp...)</div>
+      <div class="question-hint">Có thể bỏ trống nếu không có.</div>
+      <div class="form-group">
+        <input type="text" class="form-input text-input" id="otherGoalText" placeholder="Mô tả mục tiêu (không bắt buộc)">
+      </div>
+      <div class="input-group">
+        <div class="input-currency">
+          <input type="text" inputmode="numeric" class="form-input" id="otherGoalInput" placeholder="0" oninput="formatCurrencyInput(this, true)">
+          <span class="input-suffix">vnđ</span>
+        </div>
+      </div>
+      <button class="btn-continue" onclick="submitOtherGoal()">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 15: RESULT 2 -->
+    <div class="screen" data-screen="result2">
+      <div class="result-card">
+        <div class="result-title-red">KẾ HOẠCH DÀI HẠN CẦN CHUẨN BỊ</div>
+        <div class="breakdown-list">
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Chắp cánh tương lai (học vấn con)</div></div>
+            <div class="breakdown-value" id="bkEdu">0 vnđ</div>
+          </div>
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Hưu trí an nhàn</div></div>
+            <div class="breakdown-value" id="bkRetire">0 vnđ</div>
+          </div>
+          <div class="breakdown-item" id="bkOtherRow" style="display:none;">
+            <div><div class="breakdown-label">Kế hoạch khác</div><div class="breakdown-sub" id="bkOtherSub"></div></div>
+            <div class="breakdown-value" id="bkOther">0 vnđ</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-continue" onclick="goNext()">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 16: SEC 3 INTRO Ý NGHĨA -->
+    <div class="screen" data-screen="sec3">
+      <div class="label-hero red">Dự phòng đã có</div>
+      <div class="question-text">Nhìn lại những gì bạn đã có sẵn</div>
+      <div class="intro-body">
+        <p>Trước khi tính cần bổ sung thêm bao nhiêu, cùng nhìn lại những gì bạn và người được bảo hiểm đã có sẵn — tiền mặt, vàng, bảo hiểm y tế, bảo hiểm xã hội, bảo hiểm nhân thọ hiện có.</p>
+        <p>Việc này giúp tránh trùng lặp, không đóng dư, và tối ưu chi phí cho giải pháp sắp tới.</p>
+      </div>
+      <button class="btn-continue" onclick="goNext()">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 17: Q9 LIQUID SAVINGS -->
+    <div class="screen" data-screen="q9">
+      <div class="label-gray-line">Tài sản thanh khoản</div>
+      <div class="question-text">Tổng tiền mặt từ tiết kiệm, vàng, và các loại tài sản mà người thân của người được bảo hiểm có thể chuyển đổi thành tiền mặt trong 1 đến 3 ngày, mà không cần đến người được bảo hiểm?</div>
+      <div class="input-group">
+        <div class="input-currency">
+          <input type="text" inputmode="numeric" class="form-input" id="liquidInput" placeholder="0" oninput="formatCurrencyInput(this, true)">
+          <span class="input-suffix">vnđ</span>
+        </div>
+      </div>
+      <button class="btn-continue" onclick="submitOptionalAmount('liquidSavings', 'liquidInput')">Tiếp tục</button>
+    </div>
+
+    <!-- MÀN HÌNH 18: Q10 BHYT -->
+    <div class="screen" data-screen="q10">
+      <div class="label-gray-line">Phần 3 · Dự phòng đã có</div>
+      <div class="question-text">Người được bảo hiểm hiện có Bảo hiểm y tế không?</div>
+      <div class="options">
+        <button class="option" onclick="answerYesNo('hasHealthInsurance', false, this)"><span>Chưa có</span><span class="opt-check"></span></button>
+        <button class="option" onclick="answerYesNo('hasHealthInsurance', true, this)"><span>Có</span><span class="opt-check"></span></button>
+      </div>
+    </div>
+
+    <!-- MÀN HÌNH 19: Q11 BHXH -->
+    <div class="screen" data-screen="q11">
+      <div class="label-gray-line">Phần 3 · Dự phòng đã có</div>
+      <div class="question-text">Người được bảo hiểm hiện có tham gia Bảo hiểm xã hội không?</div>
+      <div class="options">
+        <button class="option" onclick="answerYesNo('hasSocialInsurance', false, this)"><span>Chưa có</span><span class="opt-check"></span></button>
+        <button class="option" onclick="answerYesNo('hasSocialInsurance', true, this)"><span>Có</span><span class="opt-check"></span></button>
+      </div>
+    </div>
+
+    <!-- MÀN HÌNH 20: Q12 EXISTING LIFE INSURANCE -->
+    <div class="screen" data-screen="q12">
+      <div class="label-gray-line">Phần 3 · Dự phòng đã có</div>
+      <div class="question-text">Người được bảo hiểm hiện có hợp đồng Bảo hiểm nhân thọ nào khác chưa?</div>
+      <div class="question-hint">Ghi nhận để tư vấn viên tránh trùng lặp khi tư vấn giải pháp.</div>
+      <div class="options">
+        <button class="option" onclick="answerYesNo('hasLifeInsurance', false, this)"><span>Chưa có hợp đồng nào</span><span class="opt-check"></span></button>
+        <button class="option" onclick="answerYesNo('hasLifeInsurance', true, this)"><span>Có</span><span class="opt-check"></span></button>
+      </div>
+    </div>
+
+    <!-- Q12b: EXISTING LIFE INSURANCE AMOUNT -->
+    <div class="screen" data-screen="q12b">
+      <div class="label-gray-line">Phần 3 · Dự phòng đã có</div>
+      <div class="question-text">Tổng số tiền bảo hiểm (mệnh giá) của các hợp đồng nhân thọ đó là bao nhiêu?</div>
+      <div class="input-group">
+        <div class="input-currency">
+          <input type="text" inputmode="numeric" class="form-input" id="lifeInsuranceInput" placeholder="0" oninput="formatCurrencyInput(this)">
+          <span class="input-suffix">vnđ</span>
+        </div>
+      </div>
+      <button class="btn-continue" id="q12bNext" disabled onclick="submitAmount('lifeInsuranceAmount', 'lifeInsuranceInput')">Tiếp tục</button>
+    </div>
+
+    <!-- PERSONAL INFO (nhập cuối cùng) -->
+    <div class="screen" data-screen="personalInfo">
+      <div class="question-text">Thông tin lưu vào File Mục Tiêu</div>
+      <div class="question-hint">Điền thông tin còn lại để hoàn tất File Mục Tiêu Tham Gia Bảo Hiểm Ban Đầu.</div>
+      <div class="form-group">
+        <label class="form-label">Tên người mua bảo hiểm (NMBH)</label>
+        <input type="text" class="form-input text-input" id="nmbhNameInput" placeholder="Họ tên NMBH">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Số điện thoại NMBH</label>
+        <input type="tel" class="form-input text-input" id="nmbhPhoneInput" placeholder="0xxx xxx xxx">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tên người được bảo hiểm (NĐBH)</label>
+        <input type="text" class="form-input text-input" id="ndbhNameInput" placeholder="Họ tên NĐBH">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Người lập kế hoạch</label>
+        <input type="text" class="form-input text-input" id="plannerNameInput" placeholder="Tên tư vấn viên">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email nhận File</label>
+        <input type="email" class="form-input text-input" id="recipientEmailInput" placeholder="email@trambaohiem.com">
+      </div>
+      <button class="btn-continue" onclick="submitPersonalInfo()">Xem tổng kết</button>
+    </div>
+
+    <!-- FINAL REPORT: FILE MỤC TIÊU THAM GIA BẢO HIỂM BAN ĐẦU (dạng tài liệu) -->
+    <div class="screen" data-screen="resultFinal">
+      <div class="doc-sheet">
+        <div class="doc-head">
+          <div class="doc-head-title">MỤC TIÊU<br>THAM GIA BẢO HIỂM</div>
+          <div class="doc-head-contact">Trạm Bảo Hiểm<br>trambaohiem.com<br>08-3343-1179</div>
+        </div>
+
+        <div class="doc-meta">
+          <div>
+            <div>NĐBH: <strong id="docNDBH">—</strong></div>
+            <div>NMBH: <strong id="docNMBH">—</strong></div>
+            <div>SĐT NMBH: <strong id="docPhoneNMBH">—</strong></div>
+          </div>
+          <div class="doc-meta-right">
+            <div>Ngày lập: <strong id="docDate">—</strong></div>
+            <div>Người lập kế hoạch: <strong id="docPlanner">—</strong></div>
+          </div>
+        </div>
+
+        <div class="doc-section-title first">1.1 Thay thế thu nhập</div>
+        <div class="breakdown-list">
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Xoá khoản nợ</div></div>
+            <div class="breakdown-value" id="rpDebt">0 vnđ</div>
+          </div>
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Quỹ chu cấp người thân</div><div class="breakdown-sub" id="rpDependentSub"></div></div>
+            <div class="breakdown-value" id="rpDependent">0 vnđ</div>
+          </div>
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Quỹ tự chăm sóc bản thân</div><div class="breakdown-sub" id="rpSelfSub"></div></div>
+            <div class="breakdown-value" id="rpSelf">0 vnđ</div>
+          </div>
+        </div>
+
+        <div class="doc-section-title">1.2 Sức khoẻ &amp; chất lượng y tế</div>
+        <p class="result-caption" id="rpHealthList">Chưa xác định</p>
+
+        <div class="doc-section-title">2. Kế hoạch tài chính dài hạn</div>
+        <div class="breakdown-list">
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Chắp cánh tương lai (học vấn con)</div></div>
+            <div class="breakdown-value" id="rpEdu">0 vnđ</div>
+          </div>
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Hưu trí an nhàn</div></div>
+            <div class="breakdown-value" id="rpRetire">0 vnđ</div>
+          </div>
+          <div class="breakdown-item" id="rpOtherRow" style="display:none;">
+            <div><div class="breakdown-label">Kế hoạch khác</div><div class="breakdown-sub" id="rpOtherSub"></div></div>
+            <div class="breakdown-value" id="rpOther">0 vnđ</div>
+          </div>
+        </div>
+
+        <div class="doc-section-title">3. Dự phòng đã có</div>
+        <div class="breakdown-list">
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Tài sản thanh khoản</div></div>
+            <div class="breakdown-value" id="rpLiquid">0 vnđ</div>
+          </div>
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Bảo hiểm y tế</div></div>
+            <div class="breakdown-value" id="rpBHYT">—</div>
+          </div>
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Bảo hiểm xã hội</div></div>
+            <div class="breakdown-value" id="rpBHXH">—</div>
+          </div>
+          <div class="breakdown-item">
+            <div><div class="breakdown-label">Bảo hiểm nhân thọ hiện có</div></div>
+            <div class="breakdown-value" id="rpLifeExisting">0 vnđ</div>
+          </div>
+        </div>
+
+        <div class="doc-note">Đây là bảng ghi nhận mục tiêu ban đầu để trao đổi cùng tư vấn viên, không phải minh hoạ số tiền bảo hiểm hay phí đóng chính thức.</div>
+        <div class="doc-signature">Trạm Bảo Hiểm — An Tâm Vui Sống</div>
+      </div>
+
+      <div class="cta-stack no-print">
+        <button class="btn-cta-primary" onclick="printReport()">In ra PDF</button>
+        <button class="btn-cta-outline" onclick="emailReport()">Gửi qua email</button>
+        <button class="btn-secondary" onclick="copyReport(this)">Sao chép nội dung</button>
+      </div>
+    </div>
+
+  </div>
+  </div>
+
+  <div class="page-footer">
+    <p>Website được thiết kế bởi Trạm Bảo Hiểm.</p>
+    <p class="page-footer-phone">08-3343-1179</p>
+  </div>
+</div>
+
+<script>
+  const HEALTH_LABELS = {
+    critical: 'Quỹ bệnh hiểm nghèo',
+    accident: 'Quỹ tai nạn',
+    hospital: 'Quỹ nằm viện + điều trị bệnh',
+    other: 'Quỹ y tế khác'
+  };
+
+  const state = {
+    nmbhName: '', nmbhPhone: '', ndbhName: '', plannerName: '', recipientEmail: '',
+    hasDebt: null, debtAmount: 0,
+    dependentMonthly: 0, years: 0, dependentGoalAmount: 0,
+    selfMonthly: 0, selfGoalAmount: 0,
+    healthPriorities: [],
+    eduFund: 0, retireFund: 0, otherGoalText: '', otherGoalAmount: 0,
+    liquidSavings: 0,
+    hasHealthInsurance: null,
+    hasSocialInsurance: null,
+    hasLifeInsurance: null, lifeInsuranceAmount: 0
+  };
+
+  function buildFlow() {
+    const arr = ['intro', 'sec1a', 'q1'];
+    if (state.hasDebt) arr.push('q1b');
+    arr.push('q2', 'q3', 'q4', 'sec1b', 'q5', 'result1');
+    arr.push('sec2', 'q6', 'q7', 'q8', 'result2');
+    arr.push('sec3', 'q9', 'q10', 'q11', 'q12');
+    if (state.hasLifeInsurance) arr.push('q12b');
+    arr.push('personalInfo', 'resultFinal');
+    return arr;
+  }
+
+  let flow = buildFlow();
+  let flowIndex = 0;
+
+  function rebuildFlow() {
+    const currentId = flow[flowIndex];
+    flow = buildFlow();
+    flowIndex = flow.indexOf(currentId);
+  }
+
+  function currentScreen() { return flow[flowIndex]; }
+
+  function render() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelector(`[data-screen="${currentScreen()}"]`).classList.add('active');
+    document.getElementById('backBtn').classList.toggle('show', flowIndex > 0);
+    const pct = Math.min(100, Math.round((flowIndex / (flow.length - 1)) * 100));
+    document.getElementById('progressFill').style.width = Math.max(4, pct) + '%';
+  }
+
+  function goNext() {
+    if (flowIndex < flow.length - 1) { flowIndex++; render(); }
+  }
+
+  function goBack() {
+    if (flowIndex > 0) { flowIndex--; render(); }
+  }
+
+  function formatVnd(n) { return Math.round(n).toLocaleString('vi-VN') + ' vnđ'; }
+
+  function formatCurrencyInput(el, optional) {
+    const raw = el.value.replace(/\D/g, '');
+    el.value = raw ? Number(raw).toLocaleString('vi-VN') : '';
+    if (!optional) {
+      const btn = el.closest('.screen').querySelector('.btn-continue');
+      if (btn) btn.disabled = raw.length === 0;
+    }
+  }
+
+  function rawNumber(el) { return Number(el.value.replace(/\D/g, '')) || 0; }
+
+  function selectOption(btn) {
+    btn.parentElement.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function answerYesNo(key, value, btn) {
+    selectOption(btn);
+    state[key] = value;
+    setTimeout(() => { rebuildFlow(); goNext(); }, 250);
+  }
+
+  function submitAmount(key, inputId) {
+    state[key] = rawNumber(document.getElementById(inputId));
+    goNext();
+  }
+
+  function submitOptionalAmount(key, inputId) {
+    state[key] = rawNumber(document.getElementById(inputId));
+    goNext();
+  }
+
+  function answerYears(years, btn) {
+    selectOption(btn);
+    state.years = years;
+    setTimeout(goNext, 250);
+  }
+
+  function toggleMulti(key, value, btn) {
+    btn.classList.toggle('selected');
+    const idx = state[key].indexOf(value);
+    if (idx === -1) state[key].push(value); else state[key].splice(idx, 1);
+  }
+
+  function submitOtherGoal() {
+    state.otherGoalText = document.getElementById('otherGoalText').value.trim();
+    state.otherGoalAmount = rawNumber(document.getElementById('otherGoalInput'));
+    renderGoals2();
+    goNext();
+  }
+
+  function calculateGoalAmounts() {
+    state.dependentGoalAmount = state.dependentMonthly * state.years * 12;
+    state.selfGoalAmount = state.selfMonthly * 10 * 12;
+
+    document.getElementById('bkDebt').textContent = formatVnd(state.debtAmount);
+    document.getElementById('bkDependent').textContent = formatVnd(state.dependentGoalAmount);
+    document.getElementById('bkDependentSub').textContent =
+      `${Number(state.dependentMonthly).toLocaleString('vi-VN')} vnđ/tháng × ${state.years} năm × 12 tháng`;
+    document.getElementById('bkSelf').textContent = formatVnd(state.selfGoalAmount);
+    document.getElementById('bkSelfSub').textContent =
+      `${Number(state.selfMonthly).toLocaleString('vi-VN')} vnđ/tháng × 10 năm × 12 tháng`;
+
+    const list = state.healthPriorities.map(k => HEALTH_LABELS[k]);
+    document.getElementById('healthPrioritiesList').textContent = list.length ? list.join(', ') : 'Chưa chọn mục nào';
+  }
+
+  function renderGoals2() {
+    document.getElementById('bkEdu').textContent = formatVnd(state.eduFund);
+    document.getElementById('bkRetire').textContent = formatVnd(state.retireFund);
+
+    const otherRow = document.getElementById('bkOtherRow');
+    if (state.otherGoalAmount > 0 || state.otherGoalText) {
+      otherRow.style.display = 'flex';
+      document.getElementById('bkOther').textContent = formatVnd(state.otherGoalAmount);
+      document.getElementById('bkOtherSub').textContent = state.otherGoalText || '';
+    } else {
+      otherRow.style.display = 'none';
+    }
+  }
+
+  function submitPersonalInfo() {
+    state.nmbhName = document.getElementById('nmbhNameInput').value.trim();
+    state.nmbhPhone = document.getElementById('nmbhPhoneInput').value.trim();
+    state.ndbhName = document.getElementById('ndbhNameInput').value.trim();
+    state.plannerName = document.getElementById('plannerNameInput').value.trim();
+    state.recipientEmail = document.getElementById('recipientEmailInput').value.trim();
+    renderFinalReport();
+    goNext();
+  }
+
+  function renderFinalReport() {
+    document.getElementById('docNDBH').textContent = state.ndbhName || '—';
+    document.getElementById('docNMBH').textContent = state.nmbhName || '—';
+    document.getElementById('docPhoneNMBH').textContent = state.nmbhPhone || '—';
+    document.getElementById('docDate').textContent = new Date().toLocaleDateString('vi-VN');
+    document.getElementById('docPlanner').textContent = state.plannerName || '—';
+
+    document.getElementById('rpDebt').textContent = formatVnd(state.debtAmount);
+    document.getElementById('rpDependent').textContent = formatVnd(state.dependentGoalAmount);
+    document.getElementById('rpDependentSub').textContent = `${state.years} năm chu cấp`;
+    document.getElementById('rpSelf').textContent = formatVnd(state.selfGoalAmount);
+    document.getElementById('rpSelfSub').textContent = '10 năm tự chăm sóc';
+
+    const healthList = state.healthPriorities.map(k => HEALTH_LABELS[k]);
+    document.getElementById('rpHealthList').textContent = healthList.length ? healthList.join(', ') : 'Chưa xác định';
+
+    document.getElementById('rpEdu').textContent = formatVnd(state.eduFund);
+    document.getElementById('rpRetire').textContent = formatVnd(state.retireFund);
+    const rpOtherRow = document.getElementById('rpOtherRow');
+    if (state.otherGoalAmount > 0 || state.otherGoalText) {
+      rpOtherRow.style.display = 'flex';
+      document.getElementById('rpOther').textContent = formatVnd(state.otherGoalAmount);
+      document.getElementById('rpOtherSub').textContent = state.otherGoalText || '';
+    } else {
+      rpOtherRow.style.display = 'none';
+    }
+
+    document.getElementById('rpLiquid').textContent = formatVnd(state.liquidSavings);
+    document.getElementById('rpBHYT').textContent = state.hasHealthInsurance ? 'Có' : 'Chưa có';
+    document.getElementById('rpBHXH').textContent = state.hasSocialInsurance ? 'Có' : 'Chưa có';
+    document.getElementById('rpLifeExisting').textContent = state.hasLifeInsurance ? formatVnd(state.lifeInsuranceAmount) : 'Chưa có';
+  }
+
+  function buildGoalsReport() {
+    const healthList = state.healthPriorities.map(k => HEALTH_LABELS[k]);
+    return [
+      'MỤC TIÊU THAM GIA BẢO HIỂM',
+      'Người được bảo hiểm (NĐBH): ' + (state.ndbhName || '—'),
+      'Người mua bảo hiểm (NMBH): ' + (state.nmbhName || '—'),
+      'SĐT NMBH: ' + (state.nmbhPhone || '—'),
+      'Người lập kế hoạch: ' + (state.plannerName || '—'),
+      'Ngày lập: ' + new Date().toLocaleDateString('vi-VN'),
+      '',
+      '1.1 THAY THẾ THU NHẬP',
+      '- Xoá khoản nợ: ' + (state.hasDebt ? formatVnd(state.debtAmount) : 'Không có'),
+      '- Quỹ chu cấp người thân: ' + formatVnd(state.dependentGoalAmount) + ' (' + formatVnd(state.dependentMonthly) + '/tháng × ' + state.years + ' năm)',
+      '- Quỹ tự chăm sóc bản thân: ' + formatVnd(state.selfGoalAmount) + ' (' + formatVnd(state.selfMonthly) + '/tháng × 10 năm)',
+      '1.2 SỨC KHOẺ & CHẤT LƯỢNG Y TẾ: ' + (healthList.length ? healthList.join(', ') : 'Chưa xác định'),
+      '',
+      '2. KẾ HOẠCH TÀI CHÍNH DÀI HẠN',
+      '- Chắp cánh tương lai (học vấn con): ' + formatVnd(state.eduFund),
+      '- Hưu trí an nhàn: ' + formatVnd(state.retireFund),
+      '- Kế hoạch khác: ' + (state.otherGoalText || '(không có)') + (state.otherGoalAmount ? ' — ' + formatVnd(state.otherGoalAmount) : ''),
+      '',
+      '3. DỰ PHÒNG ĐÃ CÓ',
+      '- Tài sản thanh khoản: ' + formatVnd(state.liquidSavings),
+      '- Bảo hiểm y tế: ' + (state.hasHealthInsurance ? 'Có' : 'Chưa có'),
+      '- Bảo hiểm xã hội: ' + (state.hasSocialInsurance ? 'Có' : 'Chưa có'),
+      '- Bảo hiểm nhân thọ hiện có: ' + (state.hasLifeInsurance ? formatVnd(state.lifeInsuranceAmount) : 'Chưa có'),
+      '',
+      'Lưu ý: Đây là bảng ghi nhận mục tiêu ban đầu để trao đổi cùng tư vấn viên, không phải minh hoạ số tiền bảo hiểm hay phí đóng chính thức.'
+    ].join('\n');
+  }
+
+  function printReport() { window.print(); }
+
+  function emailReport() {
+    if (!state.recipientEmail) { alert('Vui lòng bấm ← để quay lại và nhập email nhận File.'); return; }
+    const subject = encodeURIComponent('Mục tiêu tham gia bảo hiểm - ' + (state.ndbhName || 'Khách hàng'));
+    const body = encodeURIComponent(buildGoalsReport());
+    window.location.href = `mailto:${state.recipientEmail}?subject=${subject}&body=${body}`;
+  }
+
+  function copyReport(btn) {
+    const text = buildGoalsReport();
+    const done = () => {
+      btn.textContent = '✓ Đã sao chép!';
+      setTimeout(() => { btn.textContent = 'Sao chép nội dung'; }, 2500);
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done).catch(done); }
+    else {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); done();
+    }
+  }
+
+  render();
+</script>
+
+</body>
+</html>
